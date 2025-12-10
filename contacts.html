@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Алексей Иванов - Контакты</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/adaptive.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <header class="cmd-header">
+        <nav class="cmd-nav">
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="about.html">О себе</a></li>
+                <li><a href="hobbies.html">Увлечения</a></li>
+                <li><a href="gallery.html">Галерея</a></li>
+                <li><a href="contacts.html" class="active">Контакты</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <div class="cmd-breadcrumbs">
+        <a href="index.html">Главная</a> → <span>Контакты</span>
+    </div>
+    
+    <main class="cmd-main">
+        <h1 class="cmd-h1">Контакты</h1>
+        
+        <div class="cmd-grid cmd-grid-2">
+            <div>
+                <h2 class="cmd-h2">Контактная информация</h2>
+                <div class="cmd-highlight cmd-mb-2">
+                    <p class="cmd-text"><strong>Имя:</strong> Алексей Иванов</p>
+                    <p class="cmd-text"><strong>Город:</strong> Москва, Россия</p>
+                    <p class="cmd-text"><strong>Email:</strong> <a href="mailto:alex@example.com">alex@example.com</a></p>
+                    <p class="cmd-text"><strong>Телефон:</strong> +7 (999) 666-77-88</p>
+                    <p class="cmd-text"><strong>Telegram:</strong> @alex_ivanov</p>
+                </div>
+                
+                <h3 class="cmd-h3">Способы связи</h3>
+                <ul class="cmd-list">
+                    <li><strong>Email</strong> - для деловых предложений</li>
+                    <li><strong>Telegram</strong> - для быстрой связи</li>
+                    <li><strong>Форма обратной связи</strong> - для общих вопросов</li>
+                </ul>
+                
+                <h3 class="cmd-h3 cmd-mt-2">Социальные сети</h3>
+                <div class="cmd-grid cmd-grid-2 cmd-mt-1">
+                    <a href="https://github.com/alexivanov" target="_blank" class="cmd-button">GitHub</a>
+                    <a href="https://vk.com/alexivanov" target="_blank" class="cmd-button">VK</a>
+                </div>
+            </div>
+            
+            <div>
+                <h2 class="cmd-h2">Форма обратной связи</h2>
+                <form class="cmd-form">
+                    <div class="cmd-form-group">
+                        <label for="name" class="cmd-label">Ваше имя:</label>
+                        <input type="text" id="name" name="name" class="cmd-input" required>
+                    </div>
+                    
+                    <div class="cmd-form-group">
+                        <label for="email" class="cmd-label">Email:</label>
+                        <input type="email" id="email" name="email" class="cmd-input" required>
+                    </div>
+                    
+                    <div class="cmd-form-group">
+                        <label for="subject" class="cmd-label">Тема:</label>
+                        <select id="subject" name="subject" class="cmd-select">
+                            <option>Общий вопрос</option>
+                            <option>Предложение о работе</option>
+                            <option>Сотрудничество</option>
+                            <option>Вопрос по проекту</option>
+                            <option>Другое</option>
+                        </select>
+                    </div>
+                    
+                    <div class="cmd-form-group">
+                        <label for="message" class="cmd-label">Сообщение:</label>
+                        <textarea id="message" name="message" rows="5" class="cmd-textarea" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="cmd-button">Отправить <span class="cmd-cursor">_</span></button>
+                </form>
+            </div>
+        </div>
+    </main>
+    
+    <footer class="cmd-footer">
+        <p>© 2025 Алексей Иванов. Все права защищены. <span class="cmd-cursor">_</span></p>
+        <p>Контакты: <a href="mailto:alex@example.com">alex@example.com</a></p>
+    </footer>
+    <script src="js/script.js" defer></script>
+</body>
+</html>

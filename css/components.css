@@ -1,0 +1,433 @@
+/* components.css - Компоненты в стиле Windows CMD */
+
+/* ============ HEADER & NAVIGATION ============ */
+.cmd-header {
+    background-color: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    margin-bottom: 20px;
+    padding: 10px;
+}
+
+.cmd-nav ul {
+    list-style-type: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 5px;
+}
+
+.cmd-nav a {
+    color: var(--text-primary);
+    text-decoration: none;
+    padding: 5px 10px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-medium);
+    transition: all 0.2s;
+    font-size: 0.9em;
+    display: inline-block;
+}
+
+.cmd-nav a:hover {
+    background-color: var(--bg-light);
+    color: #FFFFFF;
+    border-color: #767676;
+    transform: translateY(-1px);
+}
+
+.cmd-nav a:active {
+    background-color: var(--selection-bg);
+    color: #FFFFFF;
+    transform: translateY(0);
+}
+
+.cmd-nav a.active {
+    background-color: var(--selection-bg);
+    color: #FFFFFF;
+    border-color: var(--accent-blue);
+}
+
+/* ============ BREADCRUMBS ============ */
+.cmd-breadcrumbs {
+    background-color: var(--bg-medium);
+    border: 1px solid var(--border-color);
+    padding: 8px 12px;
+    margin-bottom: 20px;
+    font-size: 0.9em;
+    color: var(--text-secondary);
+}
+
+.cmd-breadcrumbs a {
+    color: var(--accent-blue);
+    text-decoration: none;
+}
+
+.cmd-breadcrumbs a:hover {
+    color: #6BACF2;
+    text-decoration: underline;
+}
+
+.cmd-breadcrumbs span {
+    color: var(--text-primary);
+    font-weight: bold;
+}
+
+/* ============ MAIN CONTENT ============ */
+.cmd-main {
+    background-color: var(--bg-dark);
+    border: 2px solid var(--border-color);
+    padding: 20px;
+    min-height: 400px;
+    margin-bottom: 20px;
+}
+
+/* CMD Prompt заголовки */
+.cmd-h1 {
+    color: var(--accent-blue);
+    font-size: 1.8em;
+    margin-bottom: 15px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 5px;
+    position: relative;
+}
+
+.cmd-h1::before {
+    content: "C:\\> ";
+    color: var(--accent-green);
+    font-weight: bold;
+}
+
+.cmd-h2 {
+    color: var(--accent-green);
+    font-size: 1.4em;
+    margin: 20px 0 10px 0;
+    padding-left: 10px;
+    border-left: 3px solid var(--accent-green);
+}
+
+.cmd-h3 {
+    color: var(--accent-orange);
+    font-size: 1.1em;
+    margin: 15px 0 8px 0;
+}
+
+/* ============ TEXT ELEMENTS ============ */
+.cmd-text {
+    margin-bottom: 12px;
+    color: var(--text-primary);
+    line-height: 1.5;
+}
+
+.cmd-text-highlight {
+    color: var(--accent-orange);
+    font-weight: bold;
+}
+
+/* ============ LISTS ============ */
+.cmd-list {
+    margin-left: 20px;
+    margin-bottom: 15px;
+    color: var(--text-primary);
+}
+
+.cmd-list li {
+    margin-bottom: 5px;
+    position: relative;
+    padding-left: 15px;
+}
+
+.cmd-list li::before {
+    content: "•";
+    color: var(--accent-green);
+    position: absolute;
+    left: 0;
+}
+
+.cmd-list-ordered {
+    list-style-type: none;
+    counter-reset: cmd-counter;
+}
+
+.cmd-list-ordered li {
+    counter-increment: cmd-counter;
+    padding-left: 25px;
+}
+
+.cmd-list-ordered li::before {
+    content: counter(cmd-counter) ".";
+    color: var(--accent-blue);
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+}
+
+/* ============ TABLES ============ */
+.cmd-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+    border: 1px solid var(--border-color);
+    font-size: 0.9em;
+}
+
+.cmd-table th {
+    background-color: var(--bg-medium);
+    color: var(--accent-green);
+    padding: 10px;
+    text-align: left;
+    border: 1px solid var(--border-color);
+    font-weight: bold;
+}
+
+.cmd-table td {
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+}
+
+.cmd-table tr:nth-child(even) {
+    background-color: rgba(30, 30, 30, 0.5);
+}
+
+.cmd-table tr:hover {
+    background-color: var(--bg-light);
+}
+
+/* ============ FORMS ============ */
+.cmd-form {
+    background-color: var(--bg-medium);
+    padding: 20px;
+    border: 1px solid var(--border-color);
+    margin-top: 15px;
+}
+
+.cmd-form-group {
+    margin-bottom: 15px;
+}
+
+.cmd-label {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--accent-green);
+    font-weight: bold;
+    font-size: 0.9em;
+}
+
+.cmd-input,
+.cmd-textarea,
+.cmd-select {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 5px;
+    background-color: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    font-family: 'Courier New', monospace;
+    font-size: 0.9em;
+    transition: all 0.2s;
+}
+
+.cmd-input:focus,
+.cmd-textarea:focus,
+.cmd-select:focus {
+    outline: none;
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 0 1px var(--accent-blue);
+}
+
+.cmd-button {
+    background-color: var(--bg-medium);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    padding: 10px 20px;
+    cursor: pointer;
+    font-family: 'Courier New', monospace;
+    font-size: 1em;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+}
+
+.cmd-button:hover {
+    background-color: var(--bg-light);
+    color: #FFFFFF;
+    border-color: #767676;
+}
+
+.cmd-button:active {
+    background-color: var(--selection-bg);
+    color: #FFFFFF;
+}
+
+.cmd-button::after {
+    content: "_";
+    animation: blink 1s infinite;
+    opacity: 0;
+}
+
+.cmd-button:hover::after {
+    opacity: 1;
+}
+
+/* ============ GALLERY COMPONENTS ============ */
+.cmd-section {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px dashed var(--border-color);
+}
+
+.cmd-section:last-child {
+    border-bottom: none;
+}
+
+.cmd-figure {
+    margin: 15px 0;
+    padding: 10px;
+    background-color: var(--bg-medium);
+    border: 1px solid var(--border-color);
+    transition: transform 0.2s;
+}
+
+.cmd-figure:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-blue);
+}
+
+.cmd-figcaption {
+    color: var(--text-secondary);
+    font-size: 0.85em;
+    margin-top: 5px;
+    padding: 5px;
+    background-color: var(--bg-dark);
+    border-top: 1px solid var(--border-color);
+}
+
+.cmd-image {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #333333;
+    display: block;
+}
+
+/* ============ BLOCKQUOTE ============ */
+.cmd-blockquote {
+    border-left: 3px solid var(--accent-orange);
+    padding-left: 15px;
+    margin: 15px 0;
+    color: var(--text-secondary);
+    font-style: italic;
+    background-color: var(--bg-medium);
+    padding: 15px;
+    position: relative;
+}
+
+.cmd-blockquote::before {
+    content: ">";
+    color: var(--accent-orange);
+    position: absolute;
+    left: 5px;
+    top: 15px;
+}
+
+.cmd-cite {
+    color: var(--accent-green);
+    display: block;
+    margin-top: 10px;
+    font-style: normal;
+    text-align: right;
+}
+
+/* ============ FOOTER ============ */
+.cmd-footer {
+    background-color: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    padding: 15px;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.85em;
+    margin-top: 20px;
+    position: relative;
+}
+
+.cmd-footer::before {
+    content: "C:\\Users\\Alexey> ";
+    color: var(--accent-green);
+    font-weight: bold;
+    position: absolute;
+    left: 15px;
+    top: 15px;
+}
+
+.cmd-footer p {
+    margin: 5px 0;
+}
+
+.cmd-footer a {
+    color: var(--accent-blue);
+    text-decoration: none;
+}
+
+.cmd-footer a:hover {
+    color: #6BACF2;
+    text-decoration: underline;
+}
+
+/* ============ SPECIAL EFFECTS ============ */
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.cmd-cursor {
+    animation: blink 1s infinite;
+    font-weight: bold;
+}
+
+.cmd-highlight {
+    background-color: rgba(74, 144, 226, 0.1);
+    border-left: 3px solid var(--accent-blue);
+    padding: 10px 15px;
+    margin: 10px 0;
+}
+
+/* ============ GRID LAYOUTS ============ */
+.cmd-grid {
+    display: grid;
+    gap: 20px;
+}
+
+.cmd-grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.cmd-grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.cmd-grid-auto {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+
+/* ============ UTILITY CLASSES ============ */
+.cmd-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+.cmd-text-center {
+    text-align: center;
+}
+
+.cmd-text-right {
+    text-align: right;
+}
+
+.cmd-mt-1 { margin-top: 10px; }
+.cmd-mt-2 { margin-top: 20px; }
+.cmd-mt-3 { margin-top: 30px; }
+.cmd-mb-1 { margin-bottom: 10px; }
+.cmd-mb-2 { margin-bottom: 20px; }
+.cmd-mb-3 { margin-bottom: 30px; }
+.cmd-p-1 { padding: 10px; }
+.cmd-p-2 { padding: 20px; }
+.cmd-p-3 { padding: 30px; }

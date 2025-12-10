@@ -1,0 +1,296 @@
+/* adaptive.css - Медиа-запросы для адаптивности */
+
+/* ============ DESKTOP FIRST APPROACH ============ */
+
+/* Large desktops (1200px and up) */
+@media (min-width: 1200px) {
+    .cmd-container {
+        max-width: 1140px;
+    }
+}
+
+/* Medium desktops and tablets (992px to 1199px) */
+@media (max-width: 1199px) {
+    body {
+        padding: 15px;
+    }
+    
+    .cmd-grid-2 {
+        grid-template-columns: 1fr;
+    }
+    
+    .cmd-grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Tablets (768px to 991px) */
+@media (max-width: 991px) {
+    body {
+        padding: 10px;
+    }
+    
+    .cmd-main {
+        padding: 15px;
+    }
+    
+    .cmd-h1 {
+        font-size: 1.6em;
+    }
+    
+    .cmd-h2 {
+        font-size: 1.2em;
+    }
+    
+    .cmd-grid-3 {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Mobile phones (576px to 767px) */
+@media (max-width: 767px) {
+    body {
+        padding: 5px;
+    }
+    
+    .cmd-nav ul {
+        flex-direction: column;
+        gap: 5px;
+    }
+    
+    .cmd-nav a {
+        display: block;
+        text-align: center;
+        padding: 8px;
+    }
+    
+    .cmd-main {
+        padding: 10px;
+        border-width: 1px;
+    }
+    
+    .cmd-h1 {
+        font-size: 1.4em;
+    }
+    
+    .cmd-h2 {
+        font-size: 1.1em;
+        padding-left: 8px;
+    }
+    
+    .cmd-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+    
+    .cmd-figure {
+        margin: 10px 0;
+        padding: 8px;
+    }
+    
+    .cmd-form {
+        padding: 15px;
+    }
+    
+    .cmd-button {
+        width: 100%;
+        padding: 12px;
+    }
+    
+    .cmd-footer::before {
+        position: static;
+        display: block;
+        margin-bottom: 10px;
+    }
+}
+
+/* Small mobile phones (up to 575px) */
+@media (max-width: 575px) {
+    .cmd-h1 {
+        font-size: 1.2em;
+    }
+    
+    .cmd-h2 {
+        font-size: 1em;
+    }
+    
+    .cmd-text {
+        font-size: 0.9em;
+    }
+    
+    .cmd-list {
+        margin-left: 15px;
+    }
+    
+    .cmd-list li {
+        font-size: 0.9em;
+    }
+    
+    .cmd-blockquote {
+        padding: 10px;
+        font-size: 0.9em;
+    }
+    
+    .cmd-footer {
+        padding: 10px;
+        font-size: 0.8em;
+    }
+}
+
+/* ============ PRINT STYLES ============ */
+@media print {
+    body {
+        background-color: white;
+        color: black;
+        font-size: 12pt;
+        padding: 0;
+    }
+    
+    .cmd-header,
+    .cmd-nav,
+    .cmd-breadcrumbs,
+    .cmd-footer,
+    .cmd-button,
+    form {
+        display: none;
+    }
+    
+    .cmd-main {
+        border: none;
+        padding: 0;
+    }
+    
+    a {
+        color: black;
+        text-decoration: underline;
+    }
+    
+    .cmd-table {
+        border: 1px solid #000;
+    }
+    
+    .cmd-table th,
+    .cmd-table td {
+        border: 1px solid #000;
+    }
+}
+
+/* ============ DARK MODE (already dark) ============ */
+@media (prefers-color-scheme: light) {
+    /* Если пользователь предпочитает светлую тему, но мы сохраняем темную */
+    body::before {
+        content: "CMD Mode Active: Dark Theme Only";
+        display: block;
+        background-color: var(--selection-bg);
+        color: white;
+        padding: 5px;
+        text-align: center;
+        font-size: 0.8em;
+        margin-bottom: 10px;
+    }
+}
+
+/* ============ HIGH CONTRAST MODE ============ */
+@media (prefers-contrast: high) {
+    :root {
+        --bg-dark: #000000;
+        --bg-medium: #111111;
+        --border-color: #FFFFFF;
+        --text-primary: #FFFFFF;
+        --accent-blue: #00AAFF;
+        --accent-green: #00FF00;
+    }
+}
+
+/* ============ REDUCED MOTION ============ */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    .cmd-cursor {
+        animation: none;
+    }
+    
+    .cmd-button::after {
+        animation: none;
+        opacity: 0;
+    }
+}
+
+/* ============ ORIENTATION SPECIFIC ============ */
+@media (orientation: portrait) {
+    .cmd-grid {
+        gap: 15px;
+    }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+    body {
+        padding: 5px;
+    }
+    
+    .cmd-main {
+        min-height: 300px;
+        padding: 10px;
+    }
+    
+    .cmd-h1,
+    .cmd-h2,
+    .cmd-h3 {
+        margin-top: 10px;
+        margin-bottom: 5px;
+    }
+}
+
+/* ============ TOUCH DEVICE OPTIMIZATIONS ============ */
+@media (hover: none) and (pointer: coarse) {
+    .cmd-nav a {
+        padding: 12px 15px;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .cmd-button {
+        min-height: 44px;
+        padding: 12px 24px;
+    }
+    
+    .cmd-input,
+    .cmd-textarea,
+    .cmd-select {
+        min-height: 44px;
+        font-size: 16px; /* Предотвращает масштабирование в iOS */
+    }
+    
+    .cmd-figure:hover {
+        transform: none;
+    }
+}
+
+/* ============ CUSTOM BREAKPOINTS FOR GALLERY ============ */
+@media (max-width: 992px) {
+    .cmd-grid-auto {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .cmd-grid-auto {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .cmd-grid-auto {
+        grid-template-columns: 1fr;
+    }
+}

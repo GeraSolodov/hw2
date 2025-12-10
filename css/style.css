@@ -1,0 +1,55 @@
+/* style.css - Основные стили Windows CMD Theme */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-dark: #0C0C0C;
+    --bg-medium: #1E1E1E;
+    --bg-light: #2A2A2A;
+    --border-color: #555555;
+    --text-primary: #CCCCCC;
+    --text-secondary: #A0A0A0;
+    --accent-blue: #4A90E2;
+    --accent-green: #4EC9B0;
+    --accent-orange: #D69D85;
+    --selection-bg: #0A246A;
+}
+
+body {
+    font-family: 'Courier New', monospace;
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    line-height: 1.4;
+    margin: 0;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    min-height: 100vh;
+}
+
+/* Скроллбар в стиле CMD */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-medium);
+    border: 1px solid var(--border-color);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-secondary);
+}
+
+::selection {
+    background-color: var(--selection-bg);
+    color: #FFFFFF;
+}
